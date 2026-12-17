@@ -177,6 +177,52 @@ ul.ticks li.own span::before{content:"★ ";color:var(--a)}
 @media print{.hero,.tabs,.buckets,.next,.due,.areas .hint,#sosBtn,.hq svg,.hq .botname,.hq label,.aibox,.addown,.row,footer,.wonbar button{display:none!important}
   details.act{border:1px solid #999!important;background:#fff!important}details.act .body{display:none!important}.bucket-h{break-after:avoid}}
 input[type=date]{min-height:44px;font:inherit;border:1px solid var(--line);border-radius:.5rem;padding:.3rem .5rem;background:var(--bg);color:var(--ink)}
+
+/* ---- Sunflower World look (same family as Aufguss Studio, Standby, Mat Cat Yoga): Fraunces titles, DM Sans text,
+   12px controls, 18px cards, sentence-case section titles. Philia's teal stays Cyber Quest's own colour. ---- */
+@font-face{font-family:"DM Sans";src:url("assets/fonts/dm-sans-regular.woff2") format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"DM Sans";src:url("assets/fonts/dm-sans-bold.woff2") format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:Fraunces;src:url("assets/fonts/fraunces-regular.woff2") format("woff2");font-weight:400;font-display:swap}
+:root{--bg:#f5f4ef;--card:#fffdf8;--ink:#1f2723;--mute:#56605b;--line:#dcd9cf;--acc:#1f6a58;--sel:#dcebe5}
+@media (prefers-color-scheme:dark){:root{--bg:#111815;--card:#19221e;--ink:#eef2ee;--mute:#aab4ae;--line:#2d3833;--acc:#7fd6bb;--acc-ink:#0d1a16;--sel:#24423a}}
+html{font-size:100%}
+body{font-family:"DM Sans",system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans",sans-serif;font-size:17px;line-height:1.55;-webkit-font-smoothing:antialiased}
+h1,.finale h2{font-family:Fraunces,Georgia,serif;font-weight:400;letter-spacing:0}
+h1{font-size:2rem;line-height:1.1}
+h2{font-size:1.15rem;font-weight:700}
+.card>h2:first-child{font-family:Fraunces,Georgia,serif;font-weight:400;font-size:1.45rem}
+.hero{margin:0 0 .9rem;border-radius:24px;overflow:hidden;background:#1b2a2b}
+header{position:sticky;top:0;z-index:5;margin:0 -1rem;padding:.4rem 1rem;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+header h1{font-size:1.5rem;margin:0}
+.lang{gap:0;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--card)}
+.lang button{border:0!important;border-radius:0!important;color:var(--mute);font-weight:700;font-size:.875rem}
+.lang button[aria-pressed="true"]{background:var(--sel);color:var(--ink)}
+.btn{border-radius:12px;min-height:48px;padding:.4rem 1rem;font-weight:700;display:inline-flex;align-items:center;justify-content:center;gap:.5rem}
+.btn.primary{min-height:52px}
+.card{border-radius:18px;padding:1.1rem}
+.sec-title{text-transform:none;letter-spacing:0;font-family:Fraunces,Georgia,serif;font-weight:400;font-size:1.45rem;color:var(--ink);margin:2rem 0 .4rem}
+fieldset{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:.9rem 1rem .6rem}
+legend{float:left;width:100%;font-weight:700;margin-bottom:.3rem}
+legend+*{clear:both}
+label.opt{border-radius:12px;background:var(--bg)}
+label.opt:has(input:checked){background:var(--sel);font-weight:700}
+label.opt input{accent-color:var(--acc)}
+details.act{border-radius:18px;border-left-width:5px}
+.next{border:2px solid var(--acc);box-shadow:none;border-radius:22px}
+.next .tag{text-transform:none;letter-spacing:0;font-size:.9rem}
+.next h2{font-family:Fraunces,Georgia,serif;font-weight:400;font-size:1.5rem}
+details.act summary .tag{text-transform:none;letter-spacing:0;font-size:.85rem}
+.tabs{border-radius:0}.tabs .btn{border-radius:12px;min-height:44px}
+.tabs button[aria-selected="true"]{background:var(--sel);color:var(--ink);border-color:var(--acc)}
+.bkchip{border-radius:14px;border-width:1px}
+.bkchip b{font-family:Fraunces,Georgia,serif;font-weight:400;font-size:1.7rem}
+.bucket-h{font-family:Fraunces,Georgia,serif;font-weight:400;font-size:1.45rem;border-bottom-width:2px}
+.msg,.blocker,.note,.foiled,.mallory{border-radius:12px}
+textarea,input[type=text],input[type=password],input[type=date]{border-radius:12px;min-height:48px}
+.duo figure{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:.6rem}
+.duo figcaption b{font-family:Fraunces,Georgia,serif;font-weight:400;font-size:1.3rem}
+.finale .box{border-radius:24px;border-width:2px}
+.wonbar{border-radius:18px;border-width:2px}
 </style>
 </head>
 <body>
@@ -937,7 +983,7 @@ function questCard(x) {
     if (f === "fail" && cur >= 0) body += `<p class="hint">${esc(t(T.stuckTip))}</p><textarea readonly id="sp-${id}">${esc(stuckPrompt(x, cur))}</textarea>
       <div class="row"><button class="btn" type="button" data-copy="sp-${id}">${esc(t(T.copy))}</button></div>`;
   }
-  return `<details class="act ${x.p} st-${s}" data-id="${id}"${f ? " open" : ""}><summary><span class="badge ${s}" aria-hidden="true">${BADGE[s]}</span>${img("icon-" + PICON[partOf(id)], "qicon")}<div class="sumtxt"><span class="tag">${esc(t(pri))} · ${esc(t(SEC[x.sec]))}</span><h3>${esc(t(x.title))}</h3>${line}</div></summary><div class="body">${body}</div></details>`;
+  return `<details class="act ${x.p} st-${s}" data-id="${id}"${f ? " open" : ""}><summary><span class="badge ${s}" aria-hidden="true">${BADGE[s]}</span>${img("icon-" + (PICON[partOf(id)] || "keys"), "qicon")}<div class="sumtxt"><span class="tag">${esc(t(pri))} · ${esc(t(SEC[x.sec]))}</span><h3>${esc(t(x.title))}</h3>${line}</div></summary><div class="body">${body}</div></details>`;
 }
 
 /* upkeep: the digital world changes, so the quest comes back every few months */
@@ -1041,7 +1087,7 @@ function nextHTML(s) {
   else if (cur >= 0) { step = `<b>${esc(t(T.stepOf))} ${cur + 1} / ${x.steps.length}:</b> ${t(x.steps[cur])}`; done = `<button class="btn ok" type="button" data-ntick="${x.id}:${cur}">${esc(t(T.doneStep))}</button>`; }
   else { step = `<b>★</b> ${esc(ex[own].t)}`; done = `<button class="btn ok" type="button" data-ntickx="${x.id}:${own}">${esc(t(T.doneStep))}</button>`; }
   return `<section class="card next" aria-labelledby="nextT">${head}
-    <div class="who">${img("icon-" + PICON[partOf(x.id)], "qicon")}<h2 id="nextT">${esc(t(x.title))}</h2></div>
+    <div class="who">${img("icon-" + (PICON[partOf(x.id)] || "keys"), "qicon")}<h2 id="nextT">${esc(t(x.title))}</h2></div>
     <p>${step}</p>
     <div class="row">${done}<button class="btn aibtn" type="button" data-nai="${x.id}">🤖 ${esc(t(ck ? T.aiCheck : T.aiDo))}</button></div>
     <div class="row"><button class="btn" type="button" data-open="${x.id}">${esc(t(T.openQ))}</button><button class="btn" type="button" data-nblk="${x.id}">${esc(t(T.cant))}</button></div></section>`;
